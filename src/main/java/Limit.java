@@ -55,6 +55,14 @@ public class Limit extends BaseOperator {
     }
 
     @Override
+    public void correct(Message message) {
+        // The output time is the processing time and the limit runs on the wall clock, so the earlier
+        // output cannot be addressed.
+        System.out.println("ignoring correction" + message.getCorrectionSource().map(s -> " from " + s).orElse("")
+                + " at " + message.getCorrectionTime().orElse("unknown time"));
+    }
+
+    @Override
     public Message configMessage(Message message) {
         message.addFlexInput("value");
         return message;
